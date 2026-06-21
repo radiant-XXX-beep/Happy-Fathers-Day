@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Father's Day, Thaththi!</title>
+    <style>
+        :root {
+            --primary-color: #ff4757;
+            --secondary-color: #2e3192;
+            --bg-color: #f1f2f6;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-color);
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        .funny-message {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 50px;
+            border-left: 8px solid var(--primary-color);
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Interactive Cards Section */
+        h2 {
+            color: var(--secondary-color);
+            font-size: 2rem;
+            margin-top: 40px;
+        }
+        .card-deck {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0 60px 0;
+        }
+        .card {
+            width: 220px;
+            height: 300px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+        .card-front {
+            background: linear-gradient(135deg, var(--secondary-color), #4a4eec);
+            color: white;
+        }
+        .card-front span {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+        .card-back {
+            background: white;
+            color: #333;
+            transform: rotateY(180deg);
+            border: 3px solid var(--primary-color);
+        }
+        .card-back img {
+            width: 100%;
+            height: 80%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* Button */
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px 32px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+            transition: transform 0.2s, background 0.2s;
+            margin-bottom: 40px;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            background: #ff6b81;
+        }
+
+        /* 3D Cartwheel Photo Gallery */
+        .gallery-container {
+            position: relative;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+            margin-top: 50px;
+            margin-bottom: 100px;
+        }
+        .carousel {
+            position: relative;
+            width: 200px;
+            height: 250px;
+            transform-style: preserve-3d;
+            animation: spin 20s linear infinite;
+            transition: transform 1s ease-out;
+        }
+        .carousel.spinning-fast {
+            animation: spin-fast 0.5s linear infinite;
+        }
+        .carousel-item {
+            position: absolute;
+            width: 200px;
+            height: 250px;
+            left: 0;
+            top: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            border: 4px solid white;
+            transition: all 0.5s ease;
+        }
+
+        /* 6 Photos Arrangement in 3D Space */
+        .carousel-item:nth-child(1) { transform: rotateY(0deg) translateZ(250px); }
+        .carousel-item:nth-child(2) { transform: rotateY(60deg) translateZ(250px); }
+        .carousel-item:nth-child(3) { transform: rotateY(120deg) translateZ(250px); }
+        .carousel-item:nth-child(4) { transform: rotateY(180deg) translateZ(250px); }
+        .carousel-item:nth-child(5) { transform: rotateY(240deg) translateZ(250px); }
+        .carousel-item:nth-child(6) { transform: rotateY(300deg) translateZ(250px); }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Modal / Expanded Photo View */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            max-width: 80%;
+            max-height: 80%;
+            border: 8px solid white;
+            border-radius: 15px;
+            transform: scale(0.7);
+            animation: zoomIn 0.4s forwards;
+        }
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+        @keyframes spin {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+        @keyframes spin-fast {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+        @keyframes zoomIn {
+            to { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Invisible background audio handler (Player elements from image_42063e.png removed) -->
+    <audio id="bg-music" src="song.mp3" loop autoplay></audio>
+
+    <div class="container">
+        <h1>Happy Father's Day, Thaththi!</h1>
+        
+        <div class="funny-message">
+            <p>🎉 <strong>TO THE MAN, THE MYTH, THE LEGEND!</strong> 🎉</p>
+            <p>Dear <strong>Thaththi</strong>, thank you for always providing me with love, guidance, shelter, and most importantly, your world-class <span class="highlight">Dad Jokes</span>. (Even if we groan every single time.)</p>
+            <p>Today, we celebrate your incredible ability to fall asleep in 2 seconds flat on the bed with the laptop on, and instantly waking up to say, <em>"I was just watching that!"</em> when someone turns it off. You truly have superpowers! 🦸‍♂️</p>
+            <p>We love you more than you love turning off lights in empty rooms. Happy Father's Day!</p>
+        </div>
+
+        <!-- Interactive Card Reveals -->
+        <h2>Tap a card to reveal a surprise! 🎁</h2>
+        <div class="card-deck">
+            <!-- Card 1: Hidden Message -->
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <span>✉️</span>
+                        <h3>Secret Note</h3>
+                    </div>
+                    <div class="card-back">
+                        <p style="font-weight: bold; color: var(--secondary-color);">Best Dad Award!</p>
+                        <p>Thaththi, you're officially the most patient and awesome dad in the universe!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Hidden Picture -->
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <span>📸</span>
+                        <h3>Surprise Pic</h3>
+                    </div>
+                    <div class="card-back">
+                        <img src="surprise.jpg" alt="Surprise">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Dad Joke Punchline -->
+            <div class="card" onclick="flipCard(this)">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <span>😂</span>
+                        <h3>Dad Joke Time</h3>
+                    </div>
+                    <div class="card-back">
+                        <p><em>"Why don't skeletons fight each other?"</em></p>
+                        <hr style="width:80%; border-color:var(--primary-color)">
+                        <p style="font-weight:bold; color:var(--primary-color);">They don't have the guts!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn" onclick="spinAndSelect()">🎰 Spin Thaththi's Wheel of Fortune! 🎰</button>
+
+        <!-- 3D Cartwheel Gallery -->
+        <div class="gallery-container">
+            <div class="carousel" id="carousel">
+                <div class="carousel-item"><img src="dad1.jpg" alt="Dad 1"></div>
+                <div class="carousel-item"><img src="dad2.jpg" alt="Dad 2"></div>
+                <div class="carousel-item"><img src="dad3.jpg" alt="Dad 3"></div>
+                <div class="carousel-item"><img src="dad4.jpg" alt="Dad 4"></div>
+                <div class="carousel-item"><img src="dad5.jpg" alt="Dad 5"></div>
+                <div class="carousel-item"><img src="dad6.jpg" alt="Dad 6"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Pop-up Modal -->
+    <div class="modal" id="photoModal">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="expandedImg">
+    </div>
+
+    <script>
+        // Global handler to trigger music on the very first user click interaction anywhere
+        function startMusicOnInteraction() {
+            const audio = document.getElementById('bg-music');
+            if (audio && audio.paused) {
+                audio.play().catch(err => console.log("Autoplay unblocked by click!"));
+            }
+            // Remove listener so it doesn't try running every single time they click
+            document.removeEventListener('click', startMusicOnInteraction);
+        }
+        document.addEventListener('click', startMusicOnInteraction);
+
+        // Interactive Card Flip Function
+        function flipCard(cardElement) {
+            cardElement.classList.toggle('flipped');
+            createConfetti(); 
+        }
+
+        // Confetti Effect
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confetti = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createConfetti() {
+            for (let i = 0; i < 100; i++) {
+                confetti.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 6 + 4,
+                    d: Math.random() * canvas.height,
+                    color: `rgba(${Math.floor(Math.random()*255)}, ${Math.floor(Math.random()*255)}, ${Math.floor(Math.random()*255)}, 0.8)`,
+                    tilt: Math.random() * 10 - 5,
+                    tiltAngleIncremental: Math.random() * 0.07 + 0.02,
+                    tiltAngle: 0
+                });
+            }
+        }
+
+        function drawConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confetti.forEach((p, index) => {
+                p.tiltAngle += p.tiltAngleIncremental;
+                p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+                p.x += Math.sin(p.tiltAngle);
+                p.tilt = Math.sin(p.tiltAngle - index / 3) * 15;
+
+                ctx.beginPath();
+                ctx.lineWidth = p.r;
+                ctx.strokeStyle = p.color;
+                ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+                ctx.stroke();
+
+                if (p.y > canvas.height) {
+                    confetti[index] = {
+                        x: Math.random() * canvas.width,
+                        y: -10,
+                        r: p.r,
+                        d: p.d,
+                        color: p.color,
+                        tilt: p.tilt,
+                        tiltAngleIncremental: p.tiltAngleIncremental,
+                        tiltAngle: p.tiltAngle
+                    };
+                }
+            });
+            requestAnimationFrame(drawConfetti);
+        }
+
+        createConfetti();
+        drawConfetti();
+
+        // Cartwheel Spin and Random Selection Logic
+        function spinAndSelect() {
+            const carousel = document.getElementById('carousel');
+            const items = document.querySelectorAll('.carousel-item img');
+            
+            carousel.style.animation = 'none'; 
+            void carousel.offsetWidth; 
+            carousel.classList.add('spinning-fast');
+
+            createConfetti();
+
+            setTimeout(() => {
+                carousel.classList.remove('spinning-fast');
+                const randomIndex = Math.floor(Math.random() * items.length);
+                const selectedImgSrc = items[randomIndex].src;
+
+                carousel.style.animation = 'spin 20s linear infinite';
+
+                setTimeout(() => {
+                    document.getElementById('expandedImg').src = selectedImgSrc;
+                    document.getElementById('photoModal').style.display = 'flex';
+                }, 300);
+
+            }, 2000);
+        }
+
+        function closeModal() {
+            document.getElementById('photoModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
